@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAS Visual Investigator - Investigate and Search Data</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/alerts.css">
+    <link rel="stylesheet" href="css/scorecard.css">
+</head>
+<body>
+    <!-- Top Header Bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <button class="hamburger-btn">&#9776;</button>
+        </div>
+        <div class="header-center">
+            <span class="header-title">SAS<sup>&reg;</sup> Visual Investigator - Investigate and Search Data - Alerts</span>
+        </div>
+        <div class="header-right">
+            <span class="header-icon user-icon">&#9678;</span>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <a href="#" class="nav-item" data-page="home">Home</a>
+        <a href="#" class="nav-item active" data-page="alerts">Alerts</a>
+        <a href="#" class="nav-item" data-page="tasks">Tasks</a>
+        <a href="#" class="nav-item" data-page="management">Management</a>
+        <a href="#" class="nav-item" data-page="search">Search</a>
+        <a href="#" class="nav-item" data-page="cases">Cases</a>
+        <a href="#" class="nav-item" data-page="inquiries">Inquiries</a>
+        <a href="#" class="nav-item" data-page="regulatory">Regulatory Reports</a>
+        <a href="#" class="nav-item" data-page="efiles">E-Files</a>
+        <a href="#" class="nav-item" data-page="reviews">Reviews</a>
+    </nav>
+
+    <!-- Alerts List Page -->
+    <div id="alerts-page" class="page-content active">
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <select class="filter-select">
+                <option>Transaction Monitoring</option>
+            </select>
+            <select class="filter-select">
+                <option>All active alerts</option>
+            </select>
+            <div class="toolbar-actions">
+                <button class="toolbar-btn" title="Claim">&#128274; Claim</button>
+                <button class="toolbar-btn icon-btn" title="Edit">&#9998;</button>
+                <button class="toolbar-btn" title="Release">&#128275; Release</button>
+                <button class="toolbar-btn" title="Assign">&#128100; Assign...</button>
+                <div class="toolbar-dropdown">
+                    <button class="toolbar-btn">Disposition &#9662;</button>
+                </div>
+                <button class="toolbar-btn icon-btn" title="Refresh">&#8635;</button>
+            </div>
+        </div>
+
+        <!-- Alerts Table -->
+        <div class="alerts-table-container">
+            <table class="alerts-table" id="alertsTable">
+                <thead>
+                    <tr>
+                        <th class="col-score">Score <span class="sort-arrow">&#8595;</span></th>
+                        <th class="col-priority">Priority Score</th>
+                        <th class="col-name">Name</th>
+                        <th class="col-entity-id">Entity ID</th>
+                        <th class="col-entity-type">Entity Type</th>
+                        <th class="col-alert-id">Alert ID</th>
+                        <th class="col-queue">Queue ID</th>
+                        <th class="col-assignment">Assignment U...</th>
+                        <th class="col-status-date">Status Datetime</th>
+                    </tr>
+                </thead>
+                <tbody id="alertsBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <span class="page-nav">&laquo;</span>
+            <span class="page-nav">&lsaquo;</span>
+            <span class="page-num active">1</span>
+            <span class="page-num">2</span>
+            <span class="page-num">3</span>
+            <span class="page-dots">...</span>
+            <span class="page-nav">&rsaquo;</span>
+            <span class="page-nav">&raquo;</span>
+            <span class="page-info">1 - 250 of 10926 Items</span>
+        </div>
+
+        <!-- Detail Panel -->
+        <div class="detail-panel" id="detailPanel">
+            <div class="detail-section info-section">
+                <h3 class="section-title">Information</h3>
+                <div class="detail-field">
+                    <span class="field-label">Alert ID:</span>
+                    <span class="field-value" id="dp-alert-id"></span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Score:</span>
+                    <span class="field-value" id="dp-score"></span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Queue:</span>
+                    <span class="field-value" id="dp-queue"></span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Actionable entity name:</span>
+                    <span class="field-value" id="dp-entity-name"></span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Actionable entity ID:</span>
+                    <span class="field-value" id="dp-entity-id"></span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Actionable entity type:</span>
+                    <span class="field-value" id="dp-entity-type"></span>
+                </div>
+            </div>
+            <div class="detail-section status-section">
+                <h3 class="section-title">Status</h3>
+                <div class="detail-field">
+                    <span class="field-label">Status:</span>
+                    <span class="field-value" id="dp-status">Active</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Productive alert:</span>
+                    <span class="field-value"></span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Last disposition:</span>
+                    <span class="field-value"></span>
+                </div>
+                <div class="detail-field suppressed-field">
+                    <input type="checkbox" id="dp-suppressed" disabled>
+                    <label for="dp-suppressed">Suppressed</label>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Suppression-End date:</span>
+                    <span class="field-value"></span>
+                </div>
+            </div>
+            <div class="detail-section details-section">
+                <h3 class="section-title">Details</h3>
+                <div class="detail-field">
+                    <span class="field-label">Last assigned date:</span>
+                    <span class="field-value"></span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Currently assigned to:</span>
+                    <span class="field-value"></span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Last updated date:</span>
+                    <span class="field-value" id="dp-updated-date">5/22/2024</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Last updated by:</span>
+                    <span class="field-value" id="dp-updated-by">viadmin</span>
+                </div>
+            </div>
+            <div class="detail-section scorecard-section">
+                <h3 class="section-title">Scorecard</h3>
+                <div class="scorecard-header-mini">
+                    <span class="scorecard-date-nav">&lsaquo;</span>
+                    <select class="scorecard-date-select" id="dp-scorecard-date">
+                        <option>Apr 27, 2022 1:34:05 PM</option>
+                    </select>
+                    <span class="scorecard-date-nav">&rsaquo;</span>
+                    <span class="scorecard-total-score" id="dp-scorecard-total">750</span>
+                </div>
+                <div class="scorecard-entity-mini">
+                    <span class="entity-icon">&#128100;</span>
+                    <span class="entity-name" id="dp-scorecard-name">LEN JACHIMEK</span>
+                </div>
+                <table class="scorecard-mini-table">
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th class="score-col">Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dp-scorecard-scenarios">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Detail Page (Scorecard View) -->
+    <div id="alert-detail-page" class="page-content">
+        <!-- Alert Detail Toolbar -->
+        <div class="alert-detail-toolbar">
+            <button class="toolbar-btn icon-btn" title="Edit">&#9998;</button>
+            <button class="toolbar-btn icon-btn" title="Save">&#128190;</button>
+            <button class="toolbar-btn disabled" title="Claim">&#128274; Claim</button>
+            <button class="toolbar-btn disabled" title="Release">&#128275; Release</button>
+            <button class="toolbar-btn disabled" title="Assign">&#128100; Assign...</button>
+            <div class="toolbar-dropdown">
+                <button class="toolbar-btn">Disposition &#9662;</button>
+            </div>
+            <div class="toolbar-dropdown">
+                <button class="toolbar-btn">Relate To &#9662;</button>
+            </div>
+            <button class="toolbar-btn icon-btn" title="Save">&#128190;</button>
+            <div class="toolbar-right">
+                <span class="comment-icon" title="Comments">&#128172; 0</span>
+                <span class="attachment-icon" title="Attachments">&#128206; 0</span>
+            </div>
+        </div>
+
+        <!-- Alert Entity Banner -->
+        <div class="entity-banner" id="entityBanner">
+            <span class="entity-warning-icon">&#9888;</span>
+            <span class="entity-banner-name" id="bannerEntityName">GREGORY A ABELL</span>
+            <button class="entity-banner-close">&times;</button>
+        </div>
+
+        <!-- Alert Detail Tabs -->
+        <div class="detail-tabs">
+            <a href="#" class="detail-tab" data-tab="alert-details">Alert Details</a>
+            <a href="#" class="detail-tab" data-tab="alert-activity">Alert Activity</a>
+            <a href="#" class="detail-tab" data-tab="alert-history">Alert History</a>
+            <a href="#" class="detail-tab active" data-tab="scorecard">Scorecard</a>
+            <a href="#" class="detail-tab" data-tab="scoring-history">Scoring History</a>
+            <a href="#" class="detail-tab" data-tab="cdd-scoring">CDD Scoring Events</a>
+            <a href="#" class="detail-tab" data-tab="customer-details">Customer Details</a>
+            <a href="#" class="detail-tab" data-tab="related-items">Related Items</a>
+            <a href="#" class="detail-tab" data-tab="review-details">Review Details</a>
+            <a href="#" class="detail-tab" data-tab="network">Network</a>
+            <a href="#" class="detail-tab add-tab">+</a>
+        </div>
+
+        <!-- Scorecard Content -->
+        <div class="scorecard-content" id="scorecardContent">
+            <h2 class="scorecard-title">Scorecard</h2>
+            <div class="scorecard-date-bar">
+                <label>Date:</label>
+                <span class="date-nav">&lsaquo;</span>
+                <select class="date-select" id="scorecardDate">
+                    <option>Jan 30, 2024 11:00:47 AM</option>
+                </select>
+                <span class="date-nav">&rsaquo;</span>
+                <span class="total-score" id="totalScore">500</span>
+            </div>
+
+            <div class="scorecard-entity">
+                <span class="entity-icon red">&#128100;</span>
+                <span class="entity-name-large" id="scorecardEntityName">GREGORY A ABELL</span>
+            </div>
+
+            <table class="scorecard-table" id="scorecardTable">
+                <thead>
+                    <tr>
+                        <th class="col-scenario">Scenario</th>
+                        <th class="col-value">Value</th>
+                        <th class="col-score-header">Score</th>
+                    </tr>
+                </thead>
+                <tbody id="scorecardBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tooltip -->
+        <div class="tooltip" id="tooltip" style="display:none;">
+            <span class="tooltip-text" id="tooltipText"></span>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
